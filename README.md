@@ -1,103 +1,166 @@
-# CalcLang — A Scanner and Recursive-Descent Interpreter for a Calculator Language
+# CalcLang — Calculator Language Interpreter
 
-![Language](https://img.shields.io/badge/language-C%2B%2B17-blue)
-![Project](https://img.shields.io/badge/type-Compiler%20Construction-purple)
-![Interface](https://img.shields.io/badge/UI-HTML%20%7C%20CSS%20%7C%20JavaScript-orange)
+<p align="center">
+  <strong>A Custom Programming Language Built with C++17</strong><br>
+  A scanner, recursive-descent parser, and expression evaluator with an interactive web-based IDE.
+</p>
 
-CalcLang is a small, custom calculator programming language implemented as a C++17 interpreter. The project demonstrates core compiler-construction concepts through a hand-written lexical scanner, a recursive-descent parser, expression evaluation, and a symbol table for variables.
+<p align="center">
+  <img src="https://img.shields.io/badge/Language-C%2B%2B17-blue" alt="C++17">
+  <img src="https://img.shields.io/badge/Compiler-Interpreter-orange" alt="Interpreter">
+  <img src="https://img.shields.io/badge/Parsing-Recursive%20Descent-purple" alt="Recursive Descent">
+  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-green" alt="Frontend">
+  <img src="https://img.shields.io/badge/Status-Academic%20Project-success" alt="Academic Project">
+</p>
 
-The project also includes a browser-based IDE that communicates with the local C++ interpreter through a lightweight Python HTTP server.
-
-> **Academic project:** Compiler Construction  
-> **Instructor:** Dr. Uzair Saeed  
-> **Faculty:** Faculty of Information Technology  
-> **Department:** Computer Science  
-> **Institution:** [Add institution name]  
-> **Team members:** [Add names and registration numbers]
-
-## Contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Language at a glance](#language-at-a-glance)
-- [Compiler workflow](#compiler-workflow)
-- [Project structure](#project-structure)
-- [Requirements](#requirements)
-- [Build and run](#build-and-run)
-- [Browser IDE](#browser-ide)
-- [Example program](#example-program)
-- [Error handling](#error-handling)
-- [Documentation](#documentation)
-- [Academic deliverables](#academic-deliverables)
+---
 
 ## Overview
 
-The purpose of CalcLang is to design and implement a simple language whose programs can be scanned, parsed, and evaluated. The implementation makes the relationship between a language's lexical rules, grammar, parsing strategy, and runtime behavior visible in a compact working system.
+**CalcLang** is a custom calculator programming language developed as a Compiler Construction project. It demonstrates the fundamental concepts of language processing through a hand-written lexical scanner, recursive-descent parser, symbol table, and expression evaluator.
 
-CalcLang supports arithmetic expressions, variables, assignment statements, a `print` statement, comments, decimal values, and parentheses.
+The project accepts source files written in `.cl` format, identifies tokens, validates syntax, evaluates expressions, manages variables, and reports meaningful errors with line and column information.
 
-## Features
+It also includes a browser-based interface that allows users to write CalcLang programs, execute them, inspect tokens, and view program output.
 
-- Hand-written scanner that recognizes CalcLang tokens.
-- Token locations containing line and column information.
-- Recognition of identifiers, numeric literals, keywords, operators, punctuation, and comments.
-- Recursive-descent parser based on a left-recursion-free expression grammar.
-- Arithmetic operators: `+`, `-`, `*`, `/`, and `^`.
-- Correct operator precedence and associativity.
-- Unary plus and minus.
-- Variables with assignment and update.
-- Symbol table implemented using a C++ unordered map.
-- `print` statement for displaying evaluated values.
-- Lexical, syntax, and runtime error reporting.
-- Command-line program execution and token inspection.
-- Browser-based IDE for editing, running, and analyzing CalcLang programs.
+### Web IDE
 
-## Language at a glance
+![CalcLang Web IDE](docs\evidence\dashboard.png)
+
+*The CalcLang browser-based development environment.*
+
+### Program Execution
+
+![Successful Execution](docs/evidence/output.png)
+
+*Executing a CalcLang program and displaying its output.*
+
+### Token Analysis
+
+![Token Analysis](docs/evidence/token_analyzer.png)
+
+*Lexical analysis showing recognized tokens.*
+
+
+## Key Features
+
+- **Lexical Analysis:** Recognizes numbers, identifiers, keywords, operators, and punctuation.
+- **Syntax Analysis:** Uses a hand-written recursive-descent parser.
+- **Expression Evaluation:** Evaluates arithmetic expressions according to precedence and associativity.
+- **Variable Management:** Supports variable declaration through assignment, updates, and lookup.
+- **Symbol Table:** Stores variable names and their associated values.
+- **Print Statements:** Displays evaluated expressions.
+- **Error Handling:** Reports lexical, syntax, and runtime errors with source locations.
+- **Comments:** Supports single-line comments beginning with `#`.
+- **Token Analyzer:** Displays the tokens recognized by the scanner.
+- **Web IDE:** Provides a browser-based interface for writing and executing programs.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| C++17 | Scanner, parser, and interpreter |
+| CMake | Build configuration |
+| Python | Local web server |
+| HTML | Web interface structure |
+| CSS | Interface styling |
+| JavaScript | Browser interactions |
+
+## Language Features
+
+CalcLang supports:
+
+| Feature | Example |
+|---|---|
+| Addition | `print 5 + 3;` |
+| Subtraction | `print 10 - 4;` |
+| Multiplication | `print 6 * 2;` |
+| Division | `print 20 / 5;` |
+| Exponentiation | `print 2 ^ 3;` |
+| Parentheses | `print (2 + 3) * 4;` |
+| Variables | `total = 100;` |
+| Variable updates | `total = total + 50;` |
+| Print statements | `print total;` |
+| Decimal numbers | `print 12.5 + 2.5;` |
+| Unary operators | `print -5;` |
+| Comments | `# This is a comment` |
+
+### Operator Precedence
+
+| Priority | Operators | Associativity |
+|---|---|---|
+| 1 | Parentheses `()` | Grouping |
+| 2 | Exponentiation `^` | Right-to-left |
+| 3 | Unary `+`, `-` | Right-to-left |
+| 4 | Multiplication `*`, division `/` | Left-to-right |
+| 5 | Addition `+`, subtraction `-` | Left-to-right |
+
+## Example Program
 
 ```text
-# A CalcLang example
-price = 12.5;
-quantity = 4;
-total = price * quantity;
+# CalcLang example program
+
+a = 10;
+b = 20;
+
+total = a + b * 2;
 
 print total;
+print (a + b) * 2;
+
+# Exponentiation
 print 2 ^ 3 ^ 2;
+
+# Unary operators
 print -2 ^ 2;
+print 2 ^ -2;
 ```
 
-Expected output:
+### Expected Output
 
 ```text
 50
+60
 512
 -4
+0.25
 ```
 
-Statements end with semicolons. A `#` starts a single-line comment. Variable names are case-sensitive.
+## Compiler Architecture
 
-## Compiler workflow
+CalcLang follows a simplified compiler/interpreter workflow:
 
 ```mermaid
 flowchart TD
-    A["CalcLang Source File (.cl)"] --> B["Lexical Analysis"]
+    A["CalcLang Source Code (.cl)"] --> B["Lexical Scanner"]
     B --> C["Token Stream"]
     C --> D["Recursive-Descent Parser"]
-    D --> E["Expression Evaluation"]
-    E <--> F["Symbol Table"]
-    E --> G["Program Output"]
-    B --> H["Lexical Error"]
-    D --> I["Syntax Error"]
-    E --> J["Runtime Error"]
+    D --> E["Syntax Validation"]
+    E --> F["Expression Evaluation"]
+    F --> G["Symbol Table"]
+    G --> H["Program Output"]
+
+    B --> I["Lexical Errors"]
+    D --> J["Syntax Errors"]
+    F --> K["Runtime Errors"]
 ```
 
-The scanner converts source characters into tokens. The parser checks the token sequence against the language grammar and evaluates expressions as it parses them. Variable values are stored in the symbol table.
+### Main Components
 
-**Implementation note:** CalcLang is an interpreter that evaluates expressions during recursive-descent parsing. It does not currently build an intermediate representation or an abstract syntax tree.
+| Component | Responsibility |
+|---|---|
+| Scanner | Converts source code into tokens |
+| Parser | Validates grammar using recursive descent |
+| Symbol Table | Stores and retrieves variables |
+| Evaluator | Calculates arithmetic expressions |
+| Main Program | Handles execution and error reporting |
+| Web Server | Connects the browser interface to the interpreter |
 
-## Project structure
+## Project Structure
 
 ```text
 CalcLang-Interpreter/
+│
 ├── src/
 │   ├── main.cpp
 │   ├── token.h
@@ -107,129 +170,166 @@ CalcLang-Interpreter/
 │   ├── parser.cpp
 │   ├── symbol_table.h
 │   └── symbol_table.cpp
+│
 ├── tests/
 │   └── comprehensive_test.cl
+│
 ├── docs/
+│   ├── evidence/
+│   ├── 01_Project_Overview.md
+│   ├── 02_Language_Specification.md
+│   ├── 03_Compiler_Design.md
+│   ├── 04_Grammar_Analysis.md
+│   ├── 05_Parser_and_Evaluation.md
+│   ├── 06_Testing_Report.md
+│   ├── 07_User_Guide.md
+│   └── 08_Team_Collaboration.md
+│
 ├── ui/
+│   ├── server.py
 │   ├── index.html
 │   ├── style.css
-│   ├── script.js
-│   └── server.py
+│   └── script.js
+│
 ├── CMakeLists.txt
-├── .gitignore
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
-The executable `calclang.exe` is generated by the build process and is expected in the project root for the supplied Python IDE server. If your build places it in another directory, copy the executable to the project root or update `EXECUTABLE` in `ui/server.py`.
+## Installation and Setup
 
-## Requirements
+### Requirements
 
-- Windows 10/11 or another supported operating system.
-- A C++17-compatible compiler.
-- CMake.
-- Python 3 for the optional browser IDE.
-- A modern web browser.
+- Windows, Linux, or macOS
+- C++17-compatible compiler
+- CMake
+- Python 3
 
-## Build and run
+### 1. Clone the Repository
 
-Open PowerShell in the project directory.
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd CalcLang-Interpreter
+```
 
-```powershell
+### 2. Build the Interpreter
+
+```bash
 cmake -S . -B build
 cmake --build build
 ```
 
-After building, make sure the generated executable is named `calclang.exe` and is located in the project root, because the IDE server expects:
+On Windows, the generated executable may be located inside the build directory depending on the CMake generator. If your existing workflow produces `calclang.exe` in the project root, use that executable in the following commands.
+
+### 3. Run a CalcLang Program
+
+```bash
+calclang.exe tests/comprehensive_test.cl
+```
+
+### 4. Analyze Tokens
+
+```bash
+calclang.exe --tokens tests/comprehensive_test.cl
+```
+
+### 5. Start the Web IDE
+
+```bash
+python ui/server.py
+```
+
+Open your browser:
 
 ```text
-CalcLang-Interpreter/calclang.exe
+http://127.0.0.1:8000/
 ```
 
-Run a source file:
+## Error Handling
 
-```powershell
-.\calclang.exe .\tests\comprehensive_test.cl
+CalcLang identifies different categories of errors:
+
+| Error Type | Example |
+|---|---|
+| Lexical Error | Invalid character |
+| Syntax Error | Missing semicolon or unmatched parenthesis |
+| Runtime Error | Division by zero |
+| Semantic Error | Using an undefined variable |
+
+Errors include line and column information to help users identify problems in their source code.
+
+## Testing
+
+The project includes test programs covering:
+
+- Basic arithmetic operations
+- Operator precedence
+- Left and right associativity
+- Unary operators
+- Decimal calculations
+- Variables and assignments
+- Variable updates
+- Parentheses
+- Comments
+- Lexical, syntax, and runtime errors
+
+Run the comprehensive test file:
+
+```bash
+calclang.exe tests/comprehensive_test.cl
 ```
 
-Display tokens:
+Run token analysis:
 
-```powershell
-.\calclang.exe --tokens .\tests\comprehensive_test.cl
+```bash
+calclang.exe --tokens tests/comprehensive_test.cl
 ```
 
-If your CMake generator places the executable under `build\Debug` or `build\Release`, run it from that location or copy it to the project root.
+See [Testing Report](docs/06_Testing_Report.md) for the test cases and expected results.
 
-## Browser IDE
 
-The web interface uses the existing C++ interpreter; it does not reimplement the language in JavaScript.
-
-1. Build the C++ executable.
-2. Confirm `calclang.exe` is in the project root.
-3. Start the local server:
-
-```powershell
-python ui\server.py
-```
-
-4. Open `http://127.0.0.1:8000/` in a browser.
-5. Write or load a CalcLang program.
-6. Select **Run Program** to execute it.
-7. Select **Analyze Tokens** to inspect scanner output.
-
-The server exposes `GET /health`, `POST /run`, and `POST /tokens`. It binds to `127.0.0.1`, so it is intended for local development.
-
-## Example program
-
-```text
-# Variables and arithmetic
-a = 10;
-b = 20;
-result = (a + b) * 2;
-
-print result;
-```
-
-Expected output:
-
-```text
-60
-```
-
-## Error handling
-
-CalcLang reports errors in three main categories:
-
-| Category | Meaning | Example |
-|---|---|---|
-| Lexical | An invalid character or malformed token is encountered | `print 10 @ 5;` |
-| Syntax | The token sequence does not match the grammar | `x = 10` |
-| Runtime | An expression cannot be evaluated | `print 10 / 0;` |
-
-Error messages include source location information where available.
 
 ## Documentation
 
-See the `docs/` directory:
+Detailed project documentation is available in the `docs/` directory.
 
-1. `01_Project_Overview.md`
-2. `02_Language_Specification.md`
-3. `03_Compiler_Design.md`
-4. `04_Grammar_Analysis.md`
-5. `05_Parser_and_Evaluation.md`
-6. `06_Testing_Report.md`
-7. `07_User_Guide.md`
-8. `08_Team_Collaboration.md`
-
-## Academic deliverables
-
-| CLO / area | Evidence in this repository |
+| Document | Description |
 |---|---|
-| CLO-1: Compiler phases and workflow | Project overview and compiler workflow diagram |
-| CLO-2: Token definitions and scanner | Language specification and scanner design |
-| CLO-3: Grammar and left-recursion removal | Grammar analysis |
-| CLO-4: FIRST/FOLLOW and recursive-descent parser | Grammar analysis and parser/evaluation |
-| CLO-5: Collaboration | Team collaboration guide and actual GitHub/Kanban evidence |
+| Project Overview | Problem statement, objectives, and scope |
+| Language Specification | Tokens, syntax, and language rules |
+| Compiler Design | Architecture and scanner design |
+| Grammar Analysis | Grammar transformation, FIRST, and FOLLOW |
+| Parser and Evaluation | Recursive-descent parsing and evaluation |
+| Testing Report | Test cases and results |
+| User Guide | Build and execution instructions |
+| Team Collaboration | Branching and teamwork workflow |
 
-## Important submission checklist
+## Learning Outcomes
 
-Before submission, replace all bracketed placeholders, confirm the actual build output path, run the documented test programs on the final code, and add genuine screenshots of the application, token output, successful execution, and error cases. Do not present planned or illustrative evidence as a completed test.
+This project demonstrates key Compiler Construction concepts:
+
+- **CLO-1:** Compiler phases and overall design workflow.
+- **CLO-2:** Token definitions, regular expressions, and scanner design.
+- **CLO-3:** Grammar design, precedence, associativity, and left-recursion elimination.
+- **CLO-4:** FIRST/FOLLOW sets, recursive-descent parsing, evaluation, and symbol-table management.
+- **CLO-5:** Team collaboration, GitHub version control, and project management.
+
+## Contributors
+
+| Name | Role |
+|---|---|
+| [AyeshaImran] | 
+| [AbeerAwais] | 
+| [QandeelAsim] | 
+
+**Course:** Compiler Construction  
+**Instructor:** Mr.Arham  
+**Department:** Computer Science  
+**Faculty:** Faculty of Information Technology  
+
+---
+
+<p align="center">
+  <strong>CalcLang — Understanding How Programming Languages Work</strong><br>
+  Built as an academic Compiler Construction project.
+</p>
