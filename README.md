@@ -208,7 +208,7 @@ CalcLang-Interpreter/
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone <https://github.com/AyeshaImran-61/CalcLang-InterpreterL>
 cd CalcLang-Interpreter
 ```
 
