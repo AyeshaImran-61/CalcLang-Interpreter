@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d18">
+    <title>CalcLang IDE — Compiler Playground</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-logo">Cλ</div>
+            <div>
+                <div class="brand-name">CalcLang <span>IDE</span></div>
+                <div class="brand-subtitle">Compiler Construction Playground</div>
+            </div>
+        </div>
+
+        <div class="header-project">
+            <span class="project-dot"></span>
+            <span>main.cl</span>
+            <span class="modified" id="saveStatus">Local editor</span>
+        </div>
+
+        <div class="header-actions">
+            <div class="connection">
+                <span id="serverDot" class="status-dot"></span>
+                <span id="serverStatus">Connecting...</span>
+            </div>
+            <button class="icon-button" id="aboutButton" title="About CalcLang">ⓘ</button>
+        </div>
+    </header>
+
+    <nav class="toolbar">
+        <div class="breadcrumbs">
+            <span>Workspace</span><span>/</span><strong>main.cl</strong>
+        </div>
+        <div class="toolbar-actions">
+            <button class="button secondary" id="examplesButton">▤ Examples</button>
+            <button class="button secondary" id="analyzeButton">⌕ Analyze Tokens</button>
+            <button class="button secondary" id="clearButton">Clear</button>
+            <button class="button primary" id="runButton">▶ Run Program</button>
+        </div>
+    </nav>
+
+    <main class="workspace">
+
+        <aside class="left-sidebar">
+            <section class="side-card">
+                <div class="section-label">WORKSPACE</div>
+                <div class="file-row active">
+                    <span class="file-type">C</span>
+                    <span>main.cl</span>
+                    <span class="file-status"></span>
+                </div>
+            </section>
+
+            <section class="side-card language-card">
+                <div class="section-label">LANGUAGE</div>
+                <div class="language-logo">Cλ</div>
+                <h3>CalcLang</h3>
+                <p>A custom calculator language powered by a C++17 recursive-descent interpreter.</p>
+                <div class="tags">
+                    <span>C++17</span><span>Interpreter</span>
+                </div>
+            </section>
+
+            <section class="side-card">
+                <div class="section-label">LANGUAGE REFERENCE</div>
+                <div class="reference-row"><code>print</code><span>Output</span></div>
+                <div class="reference-row"><code>=</code><span>Assignment</span></div>
+                <div class="reference-row"><code>+</code><span>Addition</span></div>
+                <div class="reference-row"><code>-</code><span>Subtraction</span></div>
+                <div class="reference-row"><code>*</code><span>Multiplication</span></div>
+                <div class="reference-row"><code>/</code><span>Division</span></div>
+                <div class="reference-row"><code>^</code><span>Exponentiation</span></div>
+                <div class="reference-row"><code>#</code><span>Comment</span></div>
+            </section>
+
+            <section class="side-card">
+                <div class="section-label">PRECEDENCE</div>
+                <div class="precedence-row"><b>01</b> Parentheses</div>
+                <div class="precedence-row"><b>02</b> Exponentiation</div>
+                <div class="precedence-row"><b>03</b> Unary operators</div>
+                <div class="precedence-row"><b>04</b> Multiply / Divide</div>
+                <div class="precedence-row"><b>05</b> Add / Subtract</div>
+            </section>
+
+            <div class="sidebar-bottom">
+                <span class="status-dot online"></span>
+                CalcLang Interpreter v1.0
+            </div>
+        </aside>
+
+        <section class="center">
+
+            <section class="panel editor-panel">
+                <div class="panel-heading">
+                    <div class="panel-heading-left">
+                        <span class="purple-icon">{ }</span>
+                        <strong>Source Editor</strong>
+                        <span class="file-chip">main.cl</span>
+                    </div>
+                    <div class="editor-tools">
+                        <span>CalcLang</span>
+                        <button id="fontDecrease" title="Decrease font size">A−</button>
+                        <button id="fontIncrease" title="Increase font size">A+</button>
+                    </div>
+                </div>
+
+                <div class="editor">
+                    <div id="lineNumbers" class="line-numbers">1</div>
+                    <div class="editor-content">
+                        <pre id="highlightLayer" aria-hidden="true"></pre>
+                        <textarea id="codeEditor"
+                            spellcheck="false"
+                            autocomplete="off"
+                            autocorrect="off"
+                            autocapitalize="off"
+                            aria-label="CalcLang code editor"
+                            wrap="off"></textarea>
+                    </div>
+                </div>
+
+                <div class="editor-status">
+                    <div>
+                        <span id="cursorPosition">Ln 1, Col 1</span>
+                        <span>UTF-8</span>
+                        <span>CalcLang</span>
+                    </div>
+                    <div>Ctrl + Enter to Run</div>
+                </div>
+            </section>
+
+            <section class="panel results-panel">
+                <div class="results-heading">
+                    <div class="tabs">
+                        <button class="tab active" data-tab="output">Output</button>
+                        <button class="tab" data-tab="tokens">Token Analyzer</button>
+                        <button class="tab" data-tab="diagnostics">Diagnostics</button>
+                    </div>
+                    <button class="clear-panel" id="clearOutputButton">Clear panel</button>
+                </div>
+
+                <div id="outputTab" class="tab-content active">
+                    <div class="console-title"><span class="console-dot"></span> PROGRAM OUTPUT</div>
+                    <pre id="outputContent" class="console-output">Welcome to CalcLang IDE.
+Load an example or write your first program.</pre>
+                </div>
+
+                <div id="tokensTab" class="tab-content">
+                    <div class="table-scroll">
+                        <table class="token-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Token Type</th>
+                                    <th>Lexeme</th>
+                                    <th>Line</th>
+                                    <th>Column</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tokenTableBody">
+                                <tr><td colspan="5" class="empty-cell">Click Analyze Tokens to inspect the scanner output.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="diagnosticsTab" class="tab-content">
+                    <div id="diagnosticsContent" class="diagnostic-message">
+                        <span class="diagnostic-symbol">✓</span>
+                        <div>
+                            <strong>No diagnostics yet</strong>
+                            <p>Run a program to inspect compiler messages.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+        <aside class="right-sidebar">
+
+            <section class="side-card">
+                <div class="section-label">EXECUTION SUMMARY</div>
+                <div class="execution-status">
+                    <div class="execution-icon">▶</div>
+                    <div>
+                        <small>LAST EXECUTION</small>
+                        <strong id="executionStatus">Not executed</strong>
+                    </div>
+                </div>
+                <div class="metric-row"><span>Request time</span><strong id="executionTime">—</strong></div>
+                <div class="metric-row"><span>Exit code</span><strong id="exitCode">—</strong></div>
+            </section>
+
+            <section class="side-card">
+                <div class="section-label">COMPILER PIPELINE</div>
+                <div class="pipeline-step">
+                    <span>01</span><div><strong>Source Code</strong><small>CalcLang program</small></div>
+                </div>
+                <div class="pipeline-connector"></div>
+                <div class="pipeline-step">
+                    <span>02</span><div><strong>Lexical Analysis</strong><small>DFA-based scanner</small></div>
+                </div>
+                <div class="pipeline-connector"></div>
+                <div class="pipeline-step">
+                    <span>03</span><div><strong>Syntax Analysis</strong><small>Recursive-descent parser</small></div>
+                </div>
+                <div class="pipeline-connector"></div>
+                <div class="pipeline-step">
+                    <span>04</span><div><strong>Evaluation</strong><small>Symbol table and execution</small></div>
+                </div>
+            </section>
+
+            <section class="side-card">
+                <div class="section-label">EXAMPLE PROGRAMS</div>
+                <button class="example-link" data-example="basic">Basic arithmetic <span>→</span></button>
+                <button class="example-link" data-example="variables">Variables and assignment <span>→</span></button>
+                <button class="example-link" data-example="precedence">Operator precedence <span>→</span></button>
+                <button class="example-link" data-example="nested">Nested expressions <span>→</span></button>
+                <button class="example-link" data-example="comments">Comments and decimals <span>→</span></button>
+                <button class="example-link" data-example="lexical">Lexical error example <span>→</span></button>
+                <button class="example-link" data-example="syntax">Syntax error example <span>→</span></button>
+                <button class="example-link" data-example="runtime">Runtime error example <span>→</span></button>
+            </section>
+
+            <section class="side-card">
+                <div class="section-label">SHORTCUTS</div>
+                <div class="shortcut"><span>Run</span><kbd>Ctrl ↵</kbd></div>
+                <div class="shortcut"><span>Indent</span><kbd>Tab</kbd></div>
+                <div class="shortcut"><span>Clear editor</span><kbd>Clear</kbd></div>
+            </section>
+
+        </aside>
+    </main>
+
+    <footer class="footer">
+        <div><span class="status-dot online"></span><span id="footerServerStatus">Checking backend...</span></div>
+        <span>CalcLang IDE · C++17 · Compiler Construction Project</span>
+    </footer>
+</div>
+
+<div id="aboutModal" class="modal-backdrop hidden">
+    <div class="modal">
+        <button id="closeModal" class="modal-close">×</button>
+        <div class="modal-logo">Cλ</div>
+        <h2>About CalcLang</h2>
+        <p>CalcLang is a custom calculator language developed as a Compiler Construction project. It demonstrates lexical analysis using a DFA scanner, predictive recursive-descent parsing, expression evaluation and variable storage.</p>
+        <div class="modal-footer">C++17 · Custom Language · Interpreter</div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
