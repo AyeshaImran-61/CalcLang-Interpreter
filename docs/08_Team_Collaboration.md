@@ -8,7 +8,7 @@ The project is intended to be developed collaboratively through a shared GitHub 
 
 Complete these fields before submission:
 
-- GitHub repository: [Insert repository URL]
+- GitHub repository: [https://github.com/AyeshaImran-61/CalcLang-Interpreter]
 - Team members: [AyeshaImran,AbeerAwais,QandeelAsim]
 - Project coordinator: [Mr.Arham]
 
@@ -50,45 +50,24 @@ git push -u origin feature/scanner-improvements
 
 Use the actual repository URL in place of `<repository-url>`.
 
-## 8.5 Suggested commit-message examples
 
-```text
-feat: implement lexical scanner
-feat: add recursive-descent parser
-feat: implement variable symbol table
-feat: add browser-based IDE
-test: add comprehensive CalcLang test program
-docs: document grammar and FIRST FOLLOW sets
-fix: improve runtime error reporting
-```
 
-These are examples, not evidence of commits that have already occurred.
-
-## 8.6 Kanban board
-
-A simple Kanban board can use these columns:
-
-- Backlog
-- To Do
-- In Progress
-- Review
-- Done
 
 Suggested tasks:
 
 | Task | Suggested status |
 |---|---|
-| Define CalcLang language rules | [Update] |
-| Design token specification | [Update] |
-| Implement scanner | [Update] |
-| Design and transform grammar | [Update] |
-| Calculate FIRST and FOLLOW | [Update] |
-| Implement parser and evaluator | [Update] |
-| Implement symbol table | [Update] |
-| Add error handling | [Update] |
-| Build browser IDE | [Update] |
-| Execute final test suite | [Update] |
-| Prepare documentation and presentation | [Update] |
+| Define CalcLang language rules | [DONE] |
+| Design token specification | [DONE] |
+| Implement scanner | [DONE] |
+| Design and transform grammar | [DONE] |
+| Calculate FIRST and FOLLOW | [DONE] |
+| Implement parser and evaluator | [DONE] |
+| Implement symbol table | [DONE] |
+| Add error handling | [DONE] |
+| Build browser IDE | [DONE] |
+| Execute final test suite | [DONE] |
+| Prepare documentation and presentation | [DONE] |
 
 ## 8.7 Evidence for teamwork marks
 
