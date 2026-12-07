@@ -25,7 +25,7 @@ It also includes a browser-based interface that allows users to write CalcLang p
 
 ### Web IDE
 
-![CalcLang Web IDE](docs\evidence\dashboard.png)
+![CalcLang Web IDE](docs/evidence/dashboard.png)
 
 *The CalcLang browser-based development environment.*
 
